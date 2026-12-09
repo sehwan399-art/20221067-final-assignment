@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <script>
+    try {
+      if (localStorage.getItem('dmi.theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#11120f';
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Drop. 파일, 링크, 메모를 모아두는 나만의 기억 공간.">
+  <title>Drop — 나만의 기억 공간</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="drop.css">
+  <script src="vendor/fflate.min.js" defer></script>
+  <script src="sample-data.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="space.js" defer></script>
+  <script src="ai-settings.js" defer></script>
+  <script src="library-intelligence.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="semantic-search.js" defer></script>
+  <script src="document-find.js" defer></script>
+  <script src="study.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="app-header">
+    <a class="brand" href="#add" aria-label="Drop 홈"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M18 6c-3.2 4.6-9 10.1-9 15a9 9 0 0 0 18 0c0-4.9-5.8-10.4-9-15Z" fill="currentColor"/><path d="M13 21a5 5 0 0 0 5 5" fill="none" stroke="#5664e8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="brand-name">Drop</span><span class="brand-caption">personal space</span></a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <span class="nav-indicator"></span>
+      <a href="#add" data-view="add" class="active" aria-current="page">넣기</a>
+      <a href="#find" data-view="find">찾기</a>
+      <a href="#study" data-view="study">공부</a>
+      <a href="#space" data-view="space">공간 <span class="nav-3d">3D</span></a>
+    </nav>
+    <div class="header-actions">
+      <a class="history-link" href="#library">기록 <span id="record-count">0</span></a>
+      <button class="more-button" data-action="more" aria-label="더보기" aria-expanded="false">더보기 <span class="more-dots">···</span></button>
+    </div>
+  </header>
+  <main id="main" class="app-main"></main>
+  <template id="capture-template">
+    <section class="capture-page page-shell">
+      <div class="capture-heading">
+        <p class="eyebrow">A PLACE FOR YOUR MIND</p>
+        <h1>Drop<span class="capture-spark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4v40M4 24h40M10 10l28 28M10 38l28-28"/></svg></span></h1>
+        <p class="page-subtitle">기억하고 싶은 모든 것,<br><strong>가볍게 모아두세요.</strong></p>
+        <p class="capture-description">파일, 링크, 메모를 한곳에 넣어두세요.<br>필요할 때 요약과 원문을 함께 찾을 수 있어요.</p>
+        <div class="capture-caption"><span class="caption-line"></span>흩어진 정보가 나만의 기억이 되는 곳</div>
+      </div>
+      <div class="capture-workspace">
+      <div class="capture-card" id="capture-card">
+        <div class="capture-card-header"><span>새로운 기억 담기</span><button type="button" class="text-link capture-auto-setting" id="capture-auto-setting" data-action="settings">자동 정리 설정</button></div>
+        <button class="file-drop" data-action="pick-files" id="file-drop">
+          <span class="drop-art" aria-hidden="true"><span class="art-card art-card-back"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 3-4 4 5M8 8h.01"/></svg></span><span class="art-card art-card-front"><span class="art-corner"></span><span class="art-rule"></span><span class="art-rule short"></span><span class="art-rule"></span></span><span class="art-add">+</span></span>
+          <span class="drop-title">파일을 끌어놓으세요</span>
+          <span class="drop-subtitle">또는 눌러서 선택</span>
+          <span class="drop-formats"><span>PDF</span><span>문서</span><span>시트</span><span>사진</span><span>MD</span></span>
+        </button>
+        <div class="capture-divider"></div>
+        <form id="capture-form" class="capture-form">
+          <div class="capture-input-row"><textarea id="capture-input" aria-label="저장할 링크 또는 메모" placeholder="링크를 붙여넣거나, 생각을 적어보세요" rows="1"></textarea><button class="round-submit" type="submit" aria-label="링크 또는 메모 저장" disabled data-icon="plus"></button></div>
+          <div class="capture-form-bottom"><button class="text-link accent" type="button" data-action="new-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-13 13H3v-5zM13 6l5 5"/></svg>메모 직접 쓰기</button><span class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></div>
+        </form>
+        <div id="capture-summary-status" class="capture-summary-status"></div>
+      </div>
+      <div class="capture-footnote"><span>원본은 그대로, 내용은 찾기 쉽게.</span><button class="text-link" data-action="samples">샘플로 먼저 둘러보기</button></div>
+      </div>
+      <div id="capture-progress" class="capture-progress" aria-live="polite"></div>
+      <div id="intake-status" class="intake-status"></div>
+      <div id="capture-recents"></div>
+    </section>
+  </template>
+  <div id="app-menu" class="popover app-menu" hidden></div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+  <div id="global-drop" class="global-drop" hidden><div class="global-drop-inner"><span class="paper-illustration"><span class="paper-back"></span><span class="paper-front"><span>↓</span></span></span><h2>여기에 놓아주세요.</h2><p>분류는 잠시 잊어도 괜찮아요.</p></div></div>
+  <input type="file" id="file-input" multiple hidden>
+  <input type="file" id="backup-input" accept=".zip" hidden>
+</body>
+</html>

@@ -1,0 +1,59 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:3000:80"
+      - "127.0.0.1:1456:81"
+    depends_on:
+      - plan
+      - semantic
+      - processor
+      - capture
+    networks:
+      - default
+      - search_local
+    restart: unless-stopped
+  plan:
+    build: ./server
+    volumes:
+      - plan_data:/data
+    read_only: true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+  semantic:
+    build: ./semantic
+    networks:
+      - search_local
+    read_only: true
+    cap_drop:
+      - ALL
+    mem_limit: 700m
+    restart: unless-stopped
+  processor:
+    build: ./processor
+    networks:
+      - search_local
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,mode=1777,size=160m
+    cap_drop:
+      - ALL
+    mem_limit: 850m
+    restart: unless-stopped
+  capture:
+    build: ./capture
+    networks:
+      - search_local
+      - capture_outbound
+    read_only: true
+    cap_drop:
+      - ALL
+    mem_limit: 160m
+    restart: unless-stopped
+networks:
+  search_local:
+    internal: true
+  capture_outbound:
+volumes:
+  plan_data:

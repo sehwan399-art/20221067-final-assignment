@@ -1,0 +1,7 @@
+web/qa/artifacts/
+web/qa/fixtures/
+web/.cache/
+.env
+node_modules/
+__pycache__/
+outputs/
